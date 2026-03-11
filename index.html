@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PULZZ KEY GENERATOR V2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+        .key {
+            font-family: monospace;
+            font-size: 24px;
+            padding: 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔑 KEY GENERATOR V2</h1>
+        <div class="key" id="keyDisplay">********</div>
+        <button onclick="generateKey()">GENERATE KEY</button>
+    </div>
+
+    <script>
+        async function generateKey() {
+            const res = await fetch('/api/generate');
+            const data = await res.json();
+            document.getElementById('keyDisplay').innerText = data.key;
+        }
+    </script>
+</body>
+</html>
